@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Misi Determinan – Game Belajar Matriks</title>
+<meta name="claude:search" content="Game belajar matematika interaktif tentang determinan matriks 2x2 dan 3x3 (aturan Sarrus) untuk siswa SMA. Berisi tujuan pembelajaran, materi dengan simulasi luas jajargenjang, enam soal latihan berbentuk adu penalti dengan pemain sebagai kiper, dan refleksi. Bergaya game sepak bola malam hari dengan maskot Garuda melawan maskot Argentina dan Portugal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E6EEF9;--grid:#C2D3EA;--ink:#0B1B3A;--mut:#4A5F85;--card:#fff;--acc:#0873B5;--accink:#fff;--ok:#0E8F6B;--bad:#D6254A;--okbg:#D8F3EA;--badbg:#FCE0E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#060C1E;--grid:#14234F;--ink:#EAF2FF;--mut:#8FA6CC;--card:#0E1938;--acc:#19C3FF;--accink:#04122B;--ok:#35E0A1;--bad:#FF5C7C;--okbg:#0B3A33;--badbg:#451426;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#060C1E;--grid:#14234F;--ink:#EAF2FF;--mut:#8FA6CC;--card:#0E1938;--acc:#19C3FF;--accink:#04122B;--ok:#35E0A1;--bad:#FF5C7C;--okbg:#0B3A33;--badbg:#451426;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(ellipse at 20% 0,rgba(25,195,255,.2),transparent 55%),repeating-linear-gradient(115deg,transparent 0 46px,var(--grid) 46px 48px);background-attachment:fixed;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,8vw,3.8rem);font-weight:800}
+h2{font-size:1.9rem}h3{font-size:1.4rem}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:linear-gradient(160deg,var(--card),var(--paper));border:1px solid var(--acc);border-radius:4px 22px 4px 22px;box-shadow:0 0 0 1px var(--grid),0 8px 28px rgba(0,0,0,.28);padding:20px;margin:16px 0}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hud span,.step{border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:4px 10px;font-weight:700;font-size:.95rem}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{cursor:pointer;color:var(--ink);font-family:inherit}
+.step[aria-current="true"]{background:var(--acc);color:var(--accink)}
+.step:disabled{opacity:.45;cursor:not-allowed}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:4px 14px 4px 14px;padding:10px 20px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.scr{display:none}.scr.on{display:block}
+.lim{font-weight:700;white-space:nowrap}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;background:var(--paper);border-left:4px solid var(--acc);padding:8px 14px;margin:10px 0;overflow-x:auto}
+ul{padding-left:1.2em}li{margin:.3em 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tab{border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:6px 12px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:10px 14px;font-size:1.05rem}
+.opt:hover:not(:disabled){background:var(--paper)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{border-left:5px solid var(--ink);padding:8px 14px;margin:12px 0}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.bar{height:10px;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font:12px "Atkinson Hyperlegible",sans-serif}
+.rate{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.rate button{border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:6px 12px;font-weight:700}
+.rate button[aria-pressed="true"]{background:var(--acc);color:var(--accink)}
+textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:8px;margin:4px 0 14px}
+label{font-weight:700;display:block}
+.key{display:inline-block;margin-right:4px;opacity:.35}.key.got{opacity:1}
+.pitch{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#2E8B57}
+.mv{transition:transform .65s cubic-bezier(.2,.8,.3,1)}
+svg text.big{font:italic 800 60px "Barlow Condensed","Arial Narrow",sans-serif;stroke:#13213C;stroke-width:7px;paint-order:stroke;stroke-linejoin:round;transition:opacity .2s}
+.score{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.score>span{font-weight:700;border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:2px 10px}
+.dots i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);margin-right:4px;vertical-align:middle;background:var(--card)}
+.dots i.s{background:var(--ok)}.dots i.g{background:var(--bad)}
+.opts.zone{grid-template-columns:1fr 1fr}
+.hud span,.step,.tab,.opt,.rate button,textarea,.bar,.pitch,.score>span,.dots i{border:1px solid var(--acc)}
+.opt,.tab,.step,.rate button{border-radius:3px 12px 3px 12px}
+.opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--bad)}
+@keyframes fbin{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+#fb>*{animation:fbin .01s linear .85s backwards}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mx{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);vertical-align:middle;margin:0 4px;text-align:center}.mx i{font-style:normal}
+#ctl{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+</style>
+</head>
+<body>
+<main>
+<div id="mas" aria-hidden="true" style="max-width:380px"></div><h1>Misi Determinan</h1>
+<p class="sub">Game belajar determinan matriks untuk kelas XI. Jadi kiper Garuda dan hadapi penendang Argentina dan Portugal.</p>
+<nav class="steps" id="steps" aria-label="Misi"></nav>
+<div class="hud" aria-live="polite"><span id="hKey"></span><span id="hScore"></span><span id="hLife"></span></div>
+
+<!-- MISI 1 -->
+<section class="scr on card" id="s0">
+<h2>Misi 1: Tujuan pembelajaran</h2>
+<p>Setelah menyelesaikan game ini, kamu mampu:</p>
+<ul>
+<li>menjelaskan pengertian determinan sebagai bilangan dari matriks persegi;</li>
+<li>menghitung determinan matriks 2×2 dengan rumus ad − bc;</li>
+<li>menghitung determinan matriks 3×3 dengan aturan Sarrus;</li>
+<li>menggunakan sifat determinan, termasuk arti determinan nol (matriks singular).</li>
+</ul>
+<p><b>Aturan main:</b> baca tiga kartu materi untuk mendapat tiga kunci, lalu pintu latihan terbuka. Latihannya adu penalti dan kamu adalah Garuda, sang kiper. Penendangnya bergantian maskot Argentina dan Portugal. Setiap soal adalah satu tendangan lawan, dan panah pada pilihan jawaban menunjukkan arah terjunmu. Jawaban benar membuat kamu menepis bola (+100 poin, bonus untuk tepisan beruntun). Jawaban salah membuat gawangmu kebobolan. Kebobolan 3 kali berarti kalah dan harus mengulang.</p>
+<button class="btn" onclick="go(1)">Mulai misi</button>
+</section>
+
+<!-- MISI 2 -->
+<section class="scr card" id="s1">
+<h2>Misi 2: Materi ajar</h2>
+<p class="sub">Buka setiap kartu untuk mengambil kuncinya.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="tabBody"></div>
+<p style="margin-top:16px"><button class="btn" id="toQuiz" onclick="go(2)" disabled>Buka pintu latihan</button></p>
+</section>
+
+<!-- MISI 3 -->
+<section class="scr card" id="s2">
+<h2>Misi 3: Latihan soal (adu penalti)</h2>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<p class="sub" id="qno"></p>
+<div id="qbox"></div>
+</section>
+
+<!-- MISI 4 -->
+<section class="scr card" id="s3">
+<h2>Misi 4: Refleksi pembelajaran</h2>
+<p class="sub">Tidak ada jawaban benar atau salah. Jawab jujur supaya kamu tahu langkah belajar berikutnya.</p>
+<div id="rates"></div>
+<label for="t1">Satu hal yang sekarang saya pahami:</label>
+<textarea id="t1"></textarea>
+<label for="t2">Satu hal yang masih membingungkan:</label>
+<textarea id="t2"></textarea>
+<button class="btn" onclick="summary()">Buat ringkasan</button>
+<div id="sum"></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const L=(s,e)=>'<span class="lim">lim<sub>'+s+'</sub></span> '+e;
+let keys=new Set(),score=0,lives=3,qi=0,streak=0,cur=0,correct=0,res=[];
+const names=["1. Tujuan","2. Materi","3. Latihan","4. Refleksi"];
+
+/* ---------- navigasi ---------- */
+function hud(){
+  $("#hKey").innerHTML=[0,1,2].map(i=>'<span class="key'+(keys.has(i)?' got':'')+'">🔑</span>').join("");
+  $("#hScore").textContent="Poin: "+score;
+  $("#hLife").textContent="Kebobolan: "+(3-lives)+"/3";
+  $("#toQuiz").disabled=keys.size<3;
+  document.querySelectorAll(".step").forEach((b,i)=>{b.setAttribute("aria-current",i===cur);b.disabled=(i===2&&keys.size<3)||(i===3&&!window.finished)});
+}
+function go(n){
+  cur=n;document.querySelectorAll(".scr").forEach((s,i)=>s.classList.toggle("on",i===n));
+  if(n===2&&!$("#qbox").innerHTML)ask();
+  hud();window.scrollTo({top:0});
+}
+$("#steps").innerHTML=names.map((n,i)=>'<button class="step" onclick="go('+i+')">'+n+'</button>').join("");
+
+/* ---------- materi ---------- */
+const M=r=>`<span class="mx" style="grid-template-columns:repeat(${r[0].length},auto)">${r.flat().map(x=>`<i>${x}</i>`).join("")}</span>`;
+const cards=[
+ {t:"Apa itu determinan",h:`
+  <p>Determinan adalah <b>satu bilangan</b> yang dihitung dari matriks persegi (jumlah baris sama dengan jumlah kolom). Notasinya det(A) atau |A|.</p>
+  <h3>Matriks 2×2</h3>
+  <div class="math">det ${M([["a","b"],["c","d"]])} = ad − bc</div>
+  <p>Kalikan diagonal utama (a·d), lalu kurangi dengan hasil kali diagonal samping (b·c).</p>
+  <div class="math">det ${M([[3,2],[1,4]])} = 3·4 − 2·1 = 10</div>
+  <p>Jika determinannya <b>0</b>, matriks disebut <b>singular</b> dan tidak punya invers.</p>`},
+ {t:"Simulasi 2×2",h:`
+  <p>Matriks 2×2 menggambarkan dua vektor: (a, c) berwarna cyan dan (b, d) berwarna kuning. Determinannya adalah luas jajargenjang yang dibentuk keduanya, bertanda negatif jika urutannya terbalik. Geser nilainya dan cari kapan determinan menjadi 0.</p>
+  <div id="ctl"></div>
+  <svg viewBox="0 0 240 240" style="max-width:320px;margin:8px auto" role="img" aria-label="Jajargenjang dari dua vektor kolom matriks" id="gr"></svg>
+  <p id="ro" aria-live="polite"></p>`},
+ {t:"Sarrus dan sifat",h:`
+  <h3>Aturan Sarrus (3×3)</h3>
+  <p>Tulis ulang dua kolom pertama di sebelah kanan. Jumlahkan hasil kali tiga diagonal ke kanan-bawah, lalu kurangi dengan jumlah hasil kali tiga diagonal ke kanan-atas.</p>
+  <div class="math">det ${M([[1,2,3],[0,1,4],[5,6,0]])} = (0 + 40 + 0) − (15 + 24 + 0) = 1</div>
+  <h3>Sifat penting</h3>
+  <ul>
+   <li>Dua baris (atau kolom) sama atau sebanding: det = 0.</li>
+   <li>Matriks segitiga: det = hasil kali diagonal utama.</li>
+   <li>Tukar dua baris: tanda determinan berganti.</li>
+   <li>det(kA) = kⁿ · det(A) untuk matriks ordo n×n.</li>
+   <li>det(AB) = det(A) · det(B).</li>
+  </ul>`}
+];
+let tab=-1;
+$("#tabs").innerHTML=cards.map((c,i)=>'<button class="tab" role="tab" onclick="openTab('+i+')">'+c.t+'</button>').join("");
+function openTab(i){
+  tab=i;keys.add(i);
+  document.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  $("#tabBody").innerHTML=cards[i].h;
+  if(i===1)initSlider();
+  hud();
+}
+function initSlider(){
+  const v={a:2,b:1,c:1,d:2},S=25,O=120,X=x=>O+x*S,Y=y=>O-y*S,f=n=>n<0?"("+n+")":n;
+  $("#ctl").innerHTML=Object.keys(v).map(k=>`<label>${k} = <b id="v${k}">${v[k]}</b><input type="range" min="-2" max="2" value="${v[k]}" data-k="${k}" aria-label="Nilai ${k}"></label>`).join("");
+  const upd=()=>{
+    const {a,b,c,d}=v,det=a*d-b*c,col=det===0?"#FF5C7C":det>0?"#35E0A1":"#F2C230";
+    let g="";for(let i=-4;i<=4;i++){const o=i?.12:.5;g+=`<line x1='${X(i)}' y1='${Y(-4)}' x2='${X(i)}' y2='${Y(4)}' stroke='currentColor' opacity='${o}'/><line x1='${X(-4)}' y1='${Y(i)}' x2='${X(4)}' y2='${Y(i)}' stroke='currentColor' opacity='${o}'/>`}
+    $("#gr").innerHTML=g+`<polygon points='${X(0)},${Y(0)} ${X(a)},${Y(c)} ${X(a+b)},${Y(c+d)} ${X(b)},${Y(d)}' fill='${col}' fill-opacity='.35' stroke='${col}' stroke-width='2'/><line x1='${X(0)}' y1='${Y(0)}' x2='${X(a)}' y2='${Y(c)}' stroke='#19C3FF' stroke-width='3'/><line x1='${X(0)}' y1='${Y(0)}' x2='${X(b)}' y2='${Y(d)}' stroke='#F5A300' stroke-width='3'/><circle cx='${X(a)}' cy='${Y(c)}' r='5' fill='#19C3FF'/><circle cx='${X(b)}' cy='${Y(d)}' r='5' fill='#F5A300'/>`;
+    $("#ro").innerHTML="det = a·d − b·c = "+f(a)+"·"+f(d)+" − "+f(b)+"·"+f(c)+" = <b>"+det+"</b>"+(det===0?" → matriks singular (tidak punya invers)":"");
+  };
+  document.querySelectorAll("#ctl input").forEach(el=>el.oninput=()=>{v[el.dataset.k]=+el.value;$("#v"+el.dataset.k).textContent=el.value;upd()});
+  upd();
+}
+
+/* ---------- latihan ---------- */
+const Q=[
+ {q:"Hitung determinan:<br>det "+M([[4,3],[2,5]])+" = …",o:["14","26","−14","6"],a:0,e:"Dengan ad − bc: 4·5 − 3·2 = 20 − 6 = 14."},
+ {q:"Matriks A = "+M([[3,6],[1,2]])+". Pernyataan yang benar tentang A adalah …",o:["A singular dan tidak punya invers","A punya invers","det(A) = 12","A adalah matriks identitas"],a:0,e:"det(A) = 3·2 − 6·1 = 0, jadi A singular. Baris pertama sama dengan 3 kali baris kedua."},
+ {q:"Jika det "+M([["x",2],[3,4]])+" = 10, maka x = …",o:["2","3","4","5"],a:2,e:"4x − 6 = 10, sehingga 4x = 16 dan x = 4."},
+ {q:"Gunakan aturan Sarrus:<br>det "+M([[1,2,3],[0,1,4],[5,6,0]])+" = …",o:["1","−1","40","79"],a:0,e:"(0 + 40 + 0) − (15 + 24 + 0) = 40 − 39 = 1. Jangan berhenti di 40 atau menjumlahkan semua suku."},
+ {q:"Matriks B berordo 2×2 dengan det(B) = 5. Nilai det(2B) = …",o:["10","20","25","40"],a:1,e:"det(kB) = kⁿ·det(B) dengan n = 2, jadi 2²·5 = 20."},
+ {q:"Tantangan akhir:<br>det "+M([[2,5,7],[0,3,9],[0,0,4]])+" = …",o:["24","9","−24","14"],a:0,e:"Ini matriks segitiga atas, jadi determinannya hasil kali diagonal utama: 2·3·4 = 24."}
+];
+function ask(){
+  const q=Q[qi];
+  $("#qno").textContent="Tendangan "+(qi+1)+" dari "+Q.length;
+  $("#prog").style.width=(qi/Q.length*100)+"%";
+  $("#qbox").innerHTML=scene()+'<div class="math" style="font-size:1.4rem">'+q.q+'</div><div class="opts zone">'+
+    q.o.map((o,i)=>'<button class="opt" onclick="pick('+i+')">'+"↖↗↙↘"[i]+" "+"ABCD"[i]+". "+o+'</button>').join("")+'</div><div id="fb"></div>';
+}
+function pick(i){
+  const q=Q[qi],ok=i===q.a;res.push(ok);shoot(i,ok);
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
+  let msg;
+  if(ok){streak++;correct++;const b=(streak-1)*20;score+=100+b;msg="Ditepis! +"+(100+b)+" poin"+(b?" (bonus beruntun "+b+")":"")+". "}
+  else{streak=0;lives--;msg="Gol! Kamu kebobolan. "}
+  let next;
+  if(lives<=0)next='<button class="btn" onclick="retry()">Kebobolan 3 kali, ulangi adu penalti</button>';
+  else if(qi===Q.length-1)next='<button class="btn" onclick="finish()">Lihat hasil</button>';
+  else next='<button class="btn" onclick="qi++;ask()">Tendangan berikutnya</button>';
+  $("#fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+msg+'</b>'+q.e+'</div>'+next;
+  hud();
+}
+const Z=[[200,78],[400,78],[200,142],[400,142]];
+const J=(a,b)=>`<rect x='-10' y='-22' width='20' height='28' rx='6' fill='${a}'/>${b}`;
+const legs=`<rect x='-9' y='6' width='7' height='18' fill='#13213C'/><rect x='2' y='6' width='7' height='18' fill='#13213C'/>`;
+const eye=`<circle cx='3' cy='-32' r='2' fill='#fff'/>`;
+function garuda(){return `<rect x='-12' y='10' width='9' height='26' fill='#fff'/><rect x='3' y='10' width='9' height='26' fill='#fff'/><path d='M-36 -24q18-10 36-2q18-8 36 2q-10 8-36 6q-26 2-36-6z' fill='#7B4A12'/><circle cx='-37' cy='-23' r='6' fill='#E8B330'/><circle cx='37' cy='-23' r='6' fill='#E8B330'/><rect x='-15' y='-28' width='30' height='42' rx='9' fill='#D81F26'/><rect x='-15' y='-28' width='30' height='7' rx='3' fill='#fff'/><text x='0' y='6' text-anchor='middle' style='fill:#fff;font:700 20px Arial,sans-serif'>1</text><circle cy='-39' r='12' fill='#E8B330'/><path d='M-6 -50l3 -7 3 6 3 -6 3 7z' fill='#fff'/><path d='M5 -40l13 4 -13 5z' fill='#F28C1E'/><circle cx='3' cy='-42' r='2.5' fill='#fff'/><circle cx='3.5' cy='-42' r='1.2' fill='#000'/>`}
+function hornero(){return legs+J('#75C7F0',`<rect x='-6' y='-22' width='4' height='28' fill='#fff'/><rect x='2' y='-22' width='4' height='28' fill='#fff'/>`)+`<circle cy='-30' r='10' fill='#B5651D'/><path d='M8 -31l10 2 -10 4z' fill='#E7A93C'/>`+eye}
+function galo(){return legs+J('#C8102E',`<rect x='-10' y='-22' width='6' height='28' rx='3' fill='#0B6B3A'/>`)+`<circle cy='-30' r='10' fill='#1D1D1D'/><path d='M-5 -39q1 -9 5 -3 3 -7 5 0 3 -5 4 3z' fill='#E22'/><path d='M8 -31l9 2 -9 4z' fill='#F2C230'/><path d='M5 -24q2 6 5 1z' fill='#E22'/>`+eye}
+function striker(){return qi%2?galo():hornero()}
+$('#mas').innerHTML=`<svg viewBox='0 0 360 112' role='presentation'><g transform='translate(60 62)'>${garuda()}</g><g transform='translate(180 62)'>${hornero()}</g><g transform='translate(300 62)'>${galo()}</g><text x='60' y='108' text-anchor='middle'>Indonesia</text><text x='180' y='108' text-anchor='middle'>Argentina</text><text x='300' y='108' text-anchor='middle'>Portugal</text></svg>`;
+function dots(){return Q.map((_,i)=>'<i class="'+(res[i]===undefined?'':res[i]?'s':'g')+'"></i>').join("")}
+function board(){return '<span>🆚 '+(qi%2?'Portugal':'Argentina')+'</span><span>🧤 Tepisan: '+res.filter(x=>x).length+'</span><span>⚽ Gol lawan: '+res.filter(x=>!x).length+'</span><span class="dots" role="img" aria-label="Hasil tendangan">'+dots()+'</span>'}
+function scene(){return `<div class="score" id="board" aria-live="polite">${board()}</div><div class="pitch"><svg viewBox="0 0 600 270" role="img" aria-label="Gawang adu penalti dengan kiper dan bola di titik penalti">
+<defs><pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-opacity=".3"/></pattern><pattern id="crowd" width="12" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#19C3FF" opacity=".35"/><circle cx="9" cy="8" r="2" fill="#fff" opacity=".25"/></pattern></defs>
+<rect width="600" height="270" fill="#1E7A47"/><rect y="180" width="600" height="45" fill="#258A52"/><rect width="600" height="172" fill="#0A1330"/><rect width="600" height="172" fill="url(#crowd)"/>
+<rect x="120" y="40" width="360" height="130" fill="url(#net)" stroke="#fff" stroke-width="6"/>
+<line x1="0" y1="172" x2="600" y2="172" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><circle cx="300" cy="235" r="3" fill="#fff"/>
+<g class="mv" id="kp" style="transform:translate(300px,150px)">${garuda()}</g>
+<g transform="translate(250 238)">${striker()}</g>
+<g class="mv" id="bl" style="transform:translate(300px,235px)"><circle r="11" fill="#fff" stroke="#13213C" stroke-width="2"/><path d="M0 -5l5 4-2 6h-6l-2-6z" fill="#13213C"/></g>
+<text id="rs" class="big" x="300" y="118" text-anchor="middle" opacity="0"></text></svg></div>`}
+function shoot(i,ok){
+  const [zx,zy]=Z[i],t=ok?i:(i+1+Math.floor(Math.random()*3))%4,[bx,by]=Z[t],left=zx<300;
+  $("#kp").style.transform="translate("+(left?zx+15:zx-15)+"px,"+(zy<100?108:140)+"px) rotate("+(left?-50:50)+"deg)";
+  $("#bl").style.transform="translate("+bx+"px,"+by+"px) scale(.7)";
+  setTimeout(()=>{
+    const r=$("#rs");if(!r)return;
+    r.textContent=ok?"TEPIS!":"GOL!";r.style.fill=ok?"#7CFFB2":"#FF8FA3";r.setAttribute("opacity",1);
+    $("#board").innerHTML=board();
+    if(ok)$("#bl").style.transform="translate("+(bx<300?bx-90:bx+90)+"px,208px) scale(.6)";
+  },680);
+}
+function retry(){lives=3;score=0;qi=0;streak=0;correct=0;res=[];ask();hud()}
+function finish(){
+  window.finished=true;
+  const r=correct===Q.length?"Kiper Tak Terkalahkan":correct>=4?"Kiper Andalan":"Kiper Cadangan";
+  $("#prog").style.width="100%";$("#qno").textContent="Selesai";
+  $("#qbox").innerHTML='<h3>Lencana: '+r+'</h3><p>Kamu menepis '+correct+' dari '+Q.length+' tendangan, total <b>'+score+'</b> poin.</p>'+
+   (correct<Q.length?'<p>Tips: buka lagi kartu materi, lalu ulangi latihan untuk memperbaiki skor.</p>':'')+
+   '<button class="btn" onclick="go(3)">Lanjut ke refleksi</button> <button class="btn" onclick="retry()" style="background:var(--card);color:var(--ink)">Main lagi</button>';
+  hud();
+}
+
+/* ---------- refleksi ---------- */
+const R=["Saya bisa menghitung determinan matriks 2×2.","Saya bisa menggunakan aturan Sarrus untuk matriks 3×3.","Saya bisa menjelaskan arti determinan nol (matriks singular)."];
+const rv=[0,0,0];
+$("#rates").innerHTML=R.map((r,i)=>'<label id="rl'+i+'">'+r+'</label><div class="rate" role="group" aria-labelledby="rl'+i+'">'+
+  [1,2,3,4].map(n=>'<button aria-pressed="false" onclick="rate('+i+','+n+',this)">'+n+'</button>').join("")+
+  '<span class="sub" style="margin:0 0 0 6px;align-self:center">1 = belum paham, 4 = sangat paham</span></div>').join("");
+function rate(i,n,b){rv[i]=n;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+function summary(){
+  const e=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const avg=rv.every(v=>v)?(rv.reduce((a,b)=>a+b)/3).toFixed(1):"belum diisi";
+  const txt="Ringkasan refleksi determinan matriks\nSkor game: "+score+" poin, benar "+correct+"/"+Q.length+"\nRata-rata pemahaman (1-4): "+avg+"\nYang sudah dipahami: "+($("#t1").value||"-")+"\nYang masih membingungkan: "+($("#t2").value||"-");
+  $("#sum").innerHTML='<div class="fb" style="margin-top:20px"><b>Ringkasanmu</b><p style="white-space:pre-line">'+e(txt)+'</p><button class="btn" id="cp">Salin ringkasan</button></div>';
+  $("#cp").onclick=()=>{try{navigator.clipboard.writeText(txt).then(()=>$("#cp").textContent="Tersalin")}catch(x){$("#cp").textContent="Salin manual dari teks di atas"}};
+}
+hud();
+</script>
+</body>
+</html>
